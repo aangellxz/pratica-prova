@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiblioFile - Diário de Leitura</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    nav a {
+      margin-right: 15px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    /* Lateral esquerda */
+    .sidebar {
+      width: 250px;
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .profile img {
+      width: 60px;
+      border-radius: 50%;
+    }
+
+    .profile h3 {
+      margin: 10px 0 0;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 10px;
+    }
+
+    .stats div {
+      text-align: center;
+    }
+
+    .filters h4 {
+      margin-top: 20px;
+      font-size: 1rem;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #000;
+      color: #fff;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Conteúdo principal */
+    .main {
+      flex: 1;
+    }
+
+    .form-section {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-row > div {
+      flex: 1;
+    }
+
+    .book-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-cover {
+      background-color: #ddd;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .book-info h4 {
+      margin: 5px 0;
+    }
+
+    .book-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📚 BiblioFile</h1>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#">Meus Livros</a>
+      <a href="#">Comunidade</a>
+      <a href="#">Recomendações</a>
+    </nav>
+    <div>🔍 <input type="text" placeholder="Buscar livros..." style="padding:5px;"></div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="perfil">
+        <h3>Maria Silva</h3>
+        <p>Leitora ávida</p>
+      </div>
+
+      <div class="stats">
+        <div>
+          <strong></strong><br>Livros Lidos
+        </div>
+        <div>
+          <strong></strong><br>Média de Notas
+        </div>
+      </div>
+
+      <div class="filters">
+        <h4>Filtros</h4>
+        <label>Gênero</label>
+        <select id="filtroGenero">
+          <option>Todos os gêneros</option>
+          <option>Fantasia</option>
+          <option>Ficção Científica</option>
+          <option>Romance</option>
+        </select>
+
+        <label>Nota</label>
+        <select id="filtroNota">
+          <option>Todas as notas</option>
+          <option>5</option>
+          <option>4</option>
+          <option>3</option>
+        </select>
+        <button id="aplicarFiltros">Aplicar Filtros</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="form-section">
+        <h2>Meu Diário de Leitura</h2>
+        <h3>Registre sua Leitura</h3>
+        <div class="form-row">
+          <div>
+            <label>Título do Livro</label>
+            <input id="titulo" type="text" placeholder="Digite o título do livro">
+          </div>
+          <div>
+            <label>Autor</label>
+            <input id="autor" type="text" placeholder="Nome do autor">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Gênero do Livro</label>
+            <select id="genero">
+              <option>Selecione o gênero</option>
+              <option>Fantasia</option>
+              <option>Ficção Científica</option>
+              <option>Romance</option>
+            </select>
+          </div>
+          <div>
+            <label>Total de Páginas</label>
+            <input id="paginas" type="number" placeholder="Ex: 350">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Tempo de Leitura (horas)</label>
+            <input id="tempo" type="number" placeholder="Ex: 15">
+          </div>
+          <div>
+            <label>Sua Nota (1–5)</label>
+            <select id="nota">
+              <option>Selecione uma nota</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Resenha (opcional)</label>
+        <textarea id="resenha" placeholder="Compartilhe sua opinião sobre o livro..."></textarea>
+
+        <div style="margin-top:10px;">
+          <button id="registrar">Registrar Leitura</button>
+        </div>
+      </section>
+
+      <section class="book-cards" id="livros">
+        <div class="card">
+          <div class="book-cover">Capa do Livro</div>
+          <div class="book-info">
+            <h4>O Senhor dos Anéis</h4>
+            <p><strong>Autor:</strong> J.R.R. Tolkien</p>
+            <p><strong>Gênero:</strong> Fantasia</p>
+            <p><strong>Páginas:</strong> 1216</p>
+          </div>
+          <div class="book-footer">
+            <span>⭐ 5.0</span>
+            <button>Discutir</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="book-cover">Capa do Livro</div>
+          <div class="book-info">
+            <h4>Duna</h4>
+            <p><strong>Autor:</strong> Frank Herbert</p>
+            <p><strong>Gênero:</strong> Ficção Científica</p>
+            <p><strong>Páginas:</strong> 896</p>
+          </div>
+          <div class="book-footer">
+            <span>⭐ 5.0</span>
+            <button>Discutir</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="book-cover">Capa do Livro</div>
+          <div class="book-info">
+            <h4>Orgulho e Preconceito</h4>
+            <p><strong>Autor:</strong> Jane Austen</p>
+            <p><strong>Gênero:</strong> Romance</p>
+            <p><strong>Páginas:</strong> 432</p>
+          </div>
+          <div class="book-footer">
+            <span>⭐ 5.0</span>
+            <button>Discutir</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const livrosContainer = document.getElementById('livros');
+    
+    // 📥 Carregar livros do banco
+    async function carregarLivros() {
+      const res = await fetch("http://localhost:3000/livros");
+      const livros = await res.json();
+    
+      livrosContainer.innerHTML = "";
+      livros.forEach(l => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+          <div class="book-cover">Capa do Livro</div>
+          <div class="book-info">
+            <h4>${l.titulo}</h4>
+            <p><strong>Autor:</strong> ${l.autor}</p>
+            <p><strong>Gênero:</strong> ${l.categoria}</p>
+            <p><strong>Páginas:</strong> ${l.paginas}</p>
+            <p><strong>Tempo:</strong> ${l.tempo_leitura}h</p>
+          </div>
+          <div class="book-footer">
+            <span>⭐ ${l.nota}</span>
+            <button>Discutir</button>
+          </div>
+        `;
+        livrosContainer.appendChild(card);
+      });
+    }
+    
+    // 📤 Registrar novo livro
+    document.getElementById('registrar').addEventListener('click', async () => {
+      const data = {
+        titulo: document.getElementById('titulo').value,
+        autor: document.getElementById('autor').value,
+        categoria: document.getElementById('genero').value,
+        paginas: document.getElementById('paginas').value,
+        tempo_leitura: document.getElementById('tempo').value,
+        nota: document.getElementById('nota').value,
+        resenha: document.getElementById('resenha').value
+      };
+    
+      const res = await fetch("http://localhost:3000/livros", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+    
+      if (res.ok) {
+        alert("Livro registrado com sucesso!");
+        carregarLivros();
+      } else {
+        alert("Erro ao registrar livro!");
+      }
+    });
+    
+    // carregar ao iniciar
+    carregarLivros();
+    </script>
+    
+</body>
+</html>
